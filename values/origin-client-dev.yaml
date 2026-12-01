@@ -10,4 +10,4 @@ side: origin
 service: client
 stage: dev
 image:
-  tag: 0.1.4-6c1d3fa
+  tag: 0.1.4-7625d50
