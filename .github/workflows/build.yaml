@@ -33,6 +33,7 @@ on:
 permissions:
   id-token: write
   contents: read
+  packages: read
 
 env:
   REGISTRY: crcars
@@ -63,6 +64,12 @@ jobs:
         with:
           node-version: 22.x
           cache: pnpm
+
+      # The masters depend on @cars-world/cars-master in GitHub Packages.
+      # The token of the calling repo reads it; the image build gets the
+      # same .npmrc as a build secret.
+      - name: Let pnpm read @cars-world from GitHub Packages
+        run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> ~/.npmrc
 
       - name: Test
         run: |
@@ -96,7 +103,7 @@ jobs:
           IMAGE: ${{ steps.image.outputs.ref }}
         run: |
           az acr login --name "$REGISTRY"
-          docker build --tag "$IMAGE" .
+          docker build --secret id=npmrc,src="$HOME/.npmrc" --tag "$IMAGE" .
           docker push "$IMAGE"
 
       - name: Read the key of the GitHub App

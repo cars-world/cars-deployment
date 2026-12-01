@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Masters with a `data.clientId` get `CARS_STORAGE=azure`: they open
+  their Azure SQL database and blob container
+- The workflow `build` may read packages: pnpm and the image build read
+  `@cars-world` from GitHub Packages with the token of the calling repo,
+  the image build through the build secret `npmrc`
+
 - The masters name the client IDs of their identities
   `id-cars-<side>-master-<stage>`, so they run as the service account
   `master` with the variables of their SQL database and blob container
