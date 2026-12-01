@@ -10,4 +10,4 @@ side: custom
 service: client
 stage: dev
 image:
-  tag: 0.1.4-fa92266
+  tag: 0.2.0-4792835
