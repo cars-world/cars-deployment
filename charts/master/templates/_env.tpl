@@ -11,6 +11,8 @@ found in the LICENSE file in the root of this package.
 - name: PORT
   value: {{ .Values.port | quote }}
 {{- if .Values.data.clientId }}
+- name: CARS_STORAGE
+  value: azure
 - name: CARS_SQL_SERVER
   value: sql-cars-{{ .Values.side }}.database.windows.net
 - name: CARS_SQL_DATABASE
