@@ -10,7 +10,7 @@ side: origin
 service: master
 stage: test
 image:
-  tag: 0.2.0-242cf18
+  tag: 0.3.0-1aa736c
 # Client ID of id-cars-origin-master-test in rg-cars (cars-infra, data-identities)
 data:
   clientId: aa33007c-71ef-47ba-85f1-e69f5c0db473
