@@ -10,7 +10,7 @@ side: custom
 service: master
 stage: prod
 image:
-  tag: 0.2.0-a21fab3
+  tag: 0.3.0-ae780e0
 # Client ID of id-cars-custom-master-prod in rg-cars (cars-infra, data-identities)
 data:
   clientId: 3ab2ce7b-1e45-4930-9912-57844b329cc7
