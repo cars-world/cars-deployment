@@ -31,7 +31,7 @@ synchron halten.
 | `charts/master`    | Helm-Chart eines Masters: der Node.js-Dienst einer Seite in einer Stufe; mit `data.clientId` der Service Account `master` mit dieser Workload Identity und die Variablen `CARS_STORAGE=azure`, `CARS_SQL_SERVER`, `CARS_SQL_DATABASE`, `CARS_BLOB_URL`, `CARS_BLOB_CONTAINER` |
 | `charts/client`    | Helm-Chart eines Clients: die statische Website, nginx leitet `/api/` zum Master    |
 | `charts/stage`     | Helm-Chart einer Stufe: zwei Namespaces, Quoten, Netzwerkrichtlinien, die Gateways  |
-| `values`           | `<side>-<service>-<stage>.yaml`, zwölf insgesamt: Seite, Dienst, Stufe, Image-Tag; die Master auch die Client-ID ihrer Identität |
+| `values`           | `<side>-<service>-<stage>.yaml`, zwölf insgesamt: Seite, Dienst, Stufe, Image-Tag; die Master auch die Client-ID ihrer Identität; die Master von `dev` auch `CARS_HUB=on`, das `@rljson/server` unter `/api/socket.io` bedient |
 | `stages`           | `dev.yaml`, `test.yaml`, `prod.yaml`                                                |
 | `platform`         | Der Namespace `cars-gateway`, die Aussteller von Let's Encrypt und der Namespace `cars-data` mit dem Job `sql-users`, der als `id-cars-sql-admin` den Datenbankbenutzer jedes Masters anlegt |
 | `argocd`           | Die Werte von Argo CD, die Root-Anwendung und `apps/`, das sie synchronisiert       |

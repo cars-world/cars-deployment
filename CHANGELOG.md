@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The masters of `dev` get `CARS_HUB=on`: they serve `@rljson/server` at
+  `/api/socket.io`, which the `HTTPRoute` of `/api` already reaches;
+  `test` and `prod` stay without it, since a promotion copies the image
+  tag only
+
 - `.trivyignore` accepts no finding any more: the six nginx findings of
   the client images, accepted until 2026-12-03, are removed
 
