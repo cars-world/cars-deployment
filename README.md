@@ -31,7 +31,7 @@ this repo.
 | `charts/master`    | Helm chart of a master: the Node.js service of one side in one stage; with `data.clientId`, the service account `master` with that workload identity and the variables `CARS_STORAGE=azure`, `CARS_SQL_SERVER`, `CARS_SQL_DATABASE`, `CARS_BLOB_URL`, `CARS_BLOB_CONTAINER` |
 | `charts/client`    | Helm chart of a client: the static website, nginx forwards `/api/` to the master |
 | `charts/stage`     | Helm chart of a stage: two namespaces, quotas, network policies, the gateways    |
-| `values`           | `<side>-<service>-<stage>.yaml`, twelve in all: side, service, stage, image tag; the masters also the client ID of their identity |
+| `values`           | `<side>-<service>-<stage>.yaml`, twelve in all: side, service, stage, image tag; the masters also the client ID of their identity; the masters of `dev` also `CARS_HUB=on`, which serves `@rljson/server` at `/api/socket.io` |
 | `stages`           | `dev.yaml`, `test.yaml`, `prod.yaml`                                             |
 | `platform`         | The namespace `cars-gateway`, the Let's Encrypt issuers, and the namespace `cars-data` with the job `sql-users`, which creates the database user of each master as `id-cars-sql-admin` |
 | `argocd`           | The values of Argo CD, the root application and `apps/`, which it syncs          |

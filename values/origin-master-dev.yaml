@@ -14,3 +14,7 @@ image:
 # Client ID of id-cars-origin-master-dev in rg-cars (cars-infra, data-identities)
 data:
   clientId: 41f761f5-b53f-47fb-a69f-7b7eaef39336
+# @rljson/server on /api/socket.io; dev only until the hub has a guard.
+# promote.js copies image.tag only, so test and prod stay without it
+env:
+  CARS_HUB: "on"
