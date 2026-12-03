@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `.trivyignore` accepts no finding any more: the six nginx findings of
+  the client images, accepted until 2026-12-03, are removed
+
 - Masters with a `data.clientId` get `CARS_STORAGE=azure`: they open
   their Azure SQL database and blob container
 - The workflow `build` may read packages: pnpm and the image build read
